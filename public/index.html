@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2e8">
+  <meta name="description" content="A friendly voice-first farming companion for Indian farmers.">
+  <title>Kheti Saathi — Your farming companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" id="brandLink" href="/" aria-label="Kheti Saathi home">
+        <span class="brand-mark" aria-hidden="true">🌱</span>
+        <span><strong>Kheti Saathi</strong><small id="brandSub">Aapka kheti saathi</small></span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle day and night theme">
+        <span aria-hidden="true" id="themeIcon">☾</span><span class="theme-label" id="themeLabel">Night</span>
+      </button>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow" id="greeting">NAMASTE, KISAAN</p>
+        <h1 id="pageTitle">Your farm, one good answer away.</h1>
+        <p class="sub" id="tag">Bolo, khet ka jawab suno.</p>
+      </div>
+      <div class="langs" role="group" aria-label="Language">
+        <button data-l="hi" aria-pressed="true" type="button">हिन्दी</button>
+        <button data-l="mr" aria-pressed="false" type="button">मराठी</button>
+      </div>
+    </section>
+
+    <section class="snapshot-grid" id="snapshotGrid" aria-label="Local updates">
+      <article class="panel snapshot weather-card">
+        <div class="panel-heading">
+          <div><p class="eyebrow" id="weatherEyebrow">TODAY AROUND YOUR FARM</p><h2 id="weatherTitle">Weather watch</h2></div>
+        </div>
+        <div class="snapshot-items" id="weatherSnapshot" aria-live="polite"></div>
+        <p class="source-note" id="weatherSource"></p>
+      </article>
+      <article class="panel snapshot mandi-card">
+        <div class="panel-heading">
+          <div><p class="eyebrow" id="mandiEyebrow">MARKET SNAPSHOT</p><h2 id="mandiTitle">Mandi rates</h2></div>
+        </div>
+        <div class="mandi-list" id="mandiSnapshot" aria-live="polite"></div>
+        <p class="source-note" id="mandiSource"></p>
+      </article>
+    </section>
+
+    <section class="panel voice-panel" aria-labelledby="voiceTitle">
+      <div class="voice-copy">
+        <p class="eyebrow" id="voiceEyebrow">YOUR FARMING COMPANION</p>
+        <h2 id="voiceTitle">Ask Kheti Saathi</h2>
+        <p id="voiceHint">Tap the mic and ask in your own words.</p>
+      </div>
+      <button id="mic" class="mic-button" type="button" aria-label="Tap to speak">
+        <span class="mic-glyph" aria-hidden="true">🎙️</span>
+      </button>
+      <p id="status" class="voice-status" aria-live="polite"></p>
+      <div class="voice-controls">
+        <button class="btn btn-quiet" id="handsfree" type="button" aria-pressed="false">Hey Kheti Saathi</button>
+        <button class="btn btn-demo" id="demo" type="button">60-sec demo</button>
+      </div>
+      <p class="fine-print" id="handsfreeNote">Hands-free wake word works only while this page stays open.</p>
+      <p class="demo-timer" id="demoTimer" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="panel answer-panel" aria-live="polite">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="answerEyebrow">YOUR ANSWER</p><h2 id="hAns">Jawab</h2></div>
+      </div>
+      <p id="heard" class="heard"></p>
+      <p id="answer" class="answer" data-empty="Jawab yahan dikhega."></p>
+      <div id="wx" class="wx" hidden></div>
+      <div id="wxnote" class="source-note" hidden></div>
+      <div class="note" id="safe" hidden></div>
+      <div class="row">
+        <button class="btn" id="replay" type="button" disabled>Phir se sunao</button>
+        <button class="btn btn-outline" id="stop" type="button" disabled>Ruko</button>
+      </div>
+    </section>
+
+    <section class="panel farm-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="farmEyebrow">YOUR FIELD NOTES</p><h2 id="hFarm">Meri kheti</h2></div>
+      </div>
+      <div class="prof" id="prof"></div>
+      <div class="crop-stage" id="cropStage" hidden>
+        <div class="stage-title"><strong id="stageName"></strong><span id="stageAge"></span></div>
+        <div class="stage-track" id="stageTrack" role="img" aria-label="Crop growth stage">
+          <span class="stage-fill" id="stageFill"></span>
+          <span class="stage-marker" id="stageMarker"></span>
+        </div>
+        <div class="stage-labels" id="stageLabels"></div>
+        <p class="stage-tip" id="stageTip"></p>
+      </div>
+      <p class="fine-print" id="farmHint"></p>
+    </section>
+
+    <section class="panel prompts-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="promptEyebrow">A LITTLE HELP TO GET STARTED</p><h2 id="hTry">Try karein</h2></div>
+      </div>
+      <div class="quick-actions" id="quickActions"></div>
+      <div class="prompt-divider"><span id="sampleLabel">Or try a sample question</span></div>
+      <div class="chips" id="chips"></div>
+      <form id="f" class="ask-form">
+        <label class="sr-only" for="t" id="inputLabel">Type your question</label>
+        <input id="t" autocomplete="off" placeholder="Yahan likhiye…">
+        <button class="btn" id="go" type="submit">Poochho</button>
+      </form>
+    </section>
+
+    <aside class="global-safety" id="globalSafety" role="note"></aside>
+    <footer class="footer">
+      <p class="small" id="foot"></p>
+      <p class="footer-mark"><span id="footerMarkText">Made for Indian farms</span><span aria-hidden="true"> · </span><span id="openNote">Voice and wake word work while this page is open</span></p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

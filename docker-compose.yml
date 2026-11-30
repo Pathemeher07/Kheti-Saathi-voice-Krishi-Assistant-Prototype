@@ -1,0 +1,9 @@
+services:
+  kheti-saathi:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MANDI_API_KEY=${MANDI_API_KEY:-}
+    restart: unless-stopped
